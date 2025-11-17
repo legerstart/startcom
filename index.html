@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ledger.com/Start® — Quick Setup Guide for Ledger™ Hardware Wallets Now</title>
+  <meta name="description" content="Step-by-step Ledger.com/start guide to safely set up your Ledger™ device. Clear instructions, security tips, and quick support for Ledger.com/start users." />
+  <meta name="keywords" content="ledger.com/start, ledger start, ledger setup, hardware wallet setup, Ledger™ guide" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>🔐</text></svg>">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJZXD728XD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VJZXD728XD');
+  </script>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#1fb6ff;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --maxw:1000px;
+      --accent-2:#6ee7b7;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        linear-gradient(180deg, rgba(17,24,39,0.9), rgba(2,6,23,0.95)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="%231fb6ff" offset="0"/><stop stop-color="%236ee7b7" offset="1"/></linearGradient></defs><rect fill="url(%23g)" x="0" y="0" width="800" height="600" opacity="0.03"/></svg>') no-repeat center/cover;
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:48px 16px 120px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      min-height:100vh;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:start;
+    }
+
+    header{
+      grid-column:1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:8px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color:#021221;
+      box-shadow: 0 6px 20px rgba(31,182,255,0.08);
+    }
+    h1{
+      font-size:18px;
+      margin:0;
+      letter-spacing:0.2px;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 6px 30px rgba(2,8,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .content{
+      padding:18px;
+      line-height:1.7;
+      color:#d8e6ef;
+      font-size:15px;
+      background:linear-gradient(180deg,var(--glass),transparent);
+      border-radius:12px;
+    }
+
+    .guide-section + .guide-section{margin-top:18px}
+
+    aside .card{
+      position:sticky;
+      top:28px;
+    }
+
+    form{
+      display:grid;
+      gap:12px;
+      margin-top:8px;
+    }
+    input, select, button, textarea{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.05);
+      background:rgba(255,255,255,0.02);
+      color:inherit;
+      font-size:14px;
+      outline:none;
+    }
+    .muted{
+      color:var(--muted);
+      font-size:13px;
+    }
+    .cta{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border:none;
+      color:#021221;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 8px 28px rgba(31,182,255,0.12);
+    }
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    footer.fixed-footer{
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      display:flex;
+      justify-content:center;
+      padding:12px;
+      background:linear-gradient(180deg, rgba(2,6,23,0.9), rgba(2,6,23,0.95));
+      border-top:1px solid rgba(255,255,255,0.03);
+      z-index:60;
+    }
+    .disclaimer{
+      max-width:var(--maxw);
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width:920px){
+      .container{grid-template-columns:1fr}
+      aside{order:2}
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="page-title">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">L</div>
+        <div>
+          <h1 id="page-title">Ledger.com/Start® — Setup & Security</h1>
+          <div class="lead">Fast, clear steps to get your Ledger™ hardware wallet online securely.</div>
+        </div>
+      </div>
+      <div class="small">Secure setup • Official resources • Recovery best practices</div>
+    </header>
+
+    <section class="card">
+      <article class="content" id="main-article">
+        <h2 class="small">Welcome to Ledger.com/start</h2>
+
+        <div class="guide-section">
+          <p>
+            This guide walks you through Ledger.com/start in clear, practical steps so you can set up your Ledger™ device quickly and securely. Before you begin, ensure your device box is sealed and you are on a private, trusted network. Ledger hardware wallets keep your private keys offline — follow the official steps to complete initialization and save your recovery phrase in a safe, offline location.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h3 class="small">Step 1 — Unbox & Inspect</h3>
+          <p>
+            Verify the box seal and included accessories. If anything looks tampered with, contact the official support channel rather than using the device. Genuine devices include a quick start card and recovery sheets for writing down your 24-word phrase. Never share your recovery phrase with anyone or enter it online.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h3 class="small">Step 2 — Visit Ledger.com/start</h3>
+          <p>
+            Navigate to <strong>ledger.com/start</strong> on a secure browser. Follow the on-screen prompts to install Ledger Live, connect your device, and choose a PIN. Ledger Live assists with firmware updates, app installs, and wallet management. Only download Ledger Live from the official Ledger website.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h3 class="small">Step 3 — Backup & Recovery</h3>
+          <p>
+            Your recovery phrase is the ultimate backup. Write it down on the provided sheet and store it offline in a secure place. Consider geographic separation and a fireproof safe. Do not photograph, scan, or store your recovery phrase digitally. If your device is lost or broken, the recovery phrase is the only way to restore funds.
+          </p>
+        </div>
+
+        <div class="guide-section">
+          <h3 class="small">Security Tips & Best Practices</h3>
+          <ul>
+            <li class="small">Use a strong PIN and never reuse it elsewhere.</li>
+            <li class="small">Enable Ledger Live's official firmware updates through the app only.</li>
+            <li class="small">Beware of phishing sites — verify URL and certificate. Bookmark ledger.com/start for future access.</li>
+            <li class="small">Test a small transaction first before moving large amounts.</li>
+          </ul>
+        </div>
+
+        <p class="small">This content is optimized for the keyword <strong>ledger.com/start</strong> to help users find clear setup instructions and best practices when setting up their Ledger™ hardware wallet.</p>
+      </article>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h3 class="small">Quick Start Checklist</h3>
+        <ul class="small">
+          <li>Unbox & verify seal</li>
+          <li>Download Ledger Live from ledger.com/start</li>
+          <li>Set PIN & write recovery phrase</li>
+          <li>Install apps and update firmware</li>
+          <li>Test with a small transaction</li>
+        </ul>
+
+        <form id="newsletter" aria-label="Sign up for Ledger start tips">
+          <label class="muted" for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required />
+
+          <label class="muted" for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+
+          <label class="muted" for="device">Device model</label>
+          <select id="device" aria-label="Device model">
+            <option>Ledger Nano S Plus</option>
+            <option>Ledger Nano X</option>
+            <option>Other / Unsure</option>
+          </select>
+
+          <button type="submit" class="cta" aria-label="Sign up">Get Start Tips</button>
+          <div id="msg" class="small muted" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="fixed-footer" role="contentinfo">
+    <div class="disclaimer">
+      <div>© <strong>Ledger™</strong> &nbsp;— This guide is for informational purposes only. Not official support.</div>
+      <div class="small">Disclaimer: Always use official links and never share your recovery phrase.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple client-side form handling (demo only)
+    document.getElementById('newsletter').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const device = document.getElementById('device').value;
+      const msg = document.getElementById('msg');
+
+      if(!email || !name){
+        msg.textContent = 'Please enter name and a valid email.';
+        return;
+      }
+
+      // faux submit - do not store recovery phrases or private data here.
+      msg.textContent = 'Thanks, ' + (name.split(' ')[0] || name) + '! Check your inbox for start tips.';
+      // Clear after 6s
+      setTimeout(()=>{ msg.textContent = ''; }, 6000);
+    });
+  </script>
+</body>
+</html>
